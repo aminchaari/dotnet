@@ -1,0 +1,79 @@
+@model AspCoreFirstApp.Models.Movie
+
+@{
+    ViewData["Title"] = "Détails du Film";
+}
+
+<style>
+    .details-container {
+        max-width: 720px;
+        margin: 40px auto;
+    }
+
+    .details-container h2 {
+        margin-bottom: 12px;
+        font-weight: 600;
+    }
+
+    .details-movie-title {
+        font-size: 1rem;
+        margin-bottom: 20px;
+        color: #374151;
+    }
+
+    .details-layout {
+        display: flex;
+        align-items: flex-start;
+        gap: 32px;
+    }
+
+    .details-image-placeholder {
+        width: 140px;
+        height: 140px;
+        border: 1px solid #e5e7eb;
+        background-color: #ffffff;
+        flex-shrink: 0;
+    }
+
+    .details-card {
+        flex: 1;
+        border: 1px solid #e5e7eb;
+        padding: 16px 20px;
+        background-color: #ffffff;
+    }
+
+    .details-card p {
+        margin: 0 0 8px 0;
+    }
+
+    .details-card p:last-child {
+        margin-bottom: 0;
+    }
+
+    .details-back-link {
+        display: inline-block;
+        margin-top: 24px;
+        color: #2563eb;
+        text-decoration: none;
+    }
+
+    .details-back-link:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="details-container">
+    <h2>Détails du Film</h2>
+    <div class="details-movie-title">@Model.Name</div>
+
+    <div class="details-layout">
+        <div class="details-image-placeholder"></div>
+        <div class="details-card">
+            <p><strong>ID:</strong> @Model.Id</p>
+            <p><strong>Nom:</strong> @Model.Name</p>
+        </div>
+    </div>
+
+    <a class="details-back-link" asp-controller="Movie" asp-action="List">&larr; Retour à la liste</a>
+</div>
+
