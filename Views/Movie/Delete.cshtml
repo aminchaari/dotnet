@@ -1,0 +1,25 @@
+@model AspCoreFirstApp.Models.Movie
+
+@{
+    ViewData["Title"] = "Supprimer le Film";
+}
+
+<div class="container mt-4" style="max-width: 500px;">
+    <h2 class="mb-3 text-danger">Supprimer le Film</h2>
+    <p>Voulez-vous vraiment supprimer ce film ?</p>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <p class="mb-1"><strong>ID :</strong> @Model.Id</p>
+            <p class="mb-1"><strong>Nom :</strong> @Model.Name</p>
+            <p class="mb-0"><strong>Genre :</strong> @Model.genre?.Name</p>
+        </div>
+    </div>
+
+    <form asp-controller="Movie" asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Supprimer</button>
+            <a asp-controller="Movie" asp-action="Index" class="btn btn-outline-secondary">Annuler</a>
+        </div>
+    </form>
+</div>

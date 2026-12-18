@@ -71,9 +71,10 @@
         <div class="details-card">
             <p><strong>ID:</strong> @Model.Id</p>
             <p><strong>Nom:</strong> @Model.Name</p>
+            <p><strong>Genre:</strong> @Model.genre?.Name</p>
         </div>
     </div>
 
-    <a class="details-back-link" asp-controller="Movie" asp-action="List">&larr; Retour à la liste</a>
+    <a class="details-back-link" asp-controller="Movie" asp-action="Index">&larr; Retour à la liste</a>
 </div>
 
