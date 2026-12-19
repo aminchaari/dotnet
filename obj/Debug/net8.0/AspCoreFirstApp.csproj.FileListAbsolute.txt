@@ -148,3 +148,4 @@
 /home/amin/net/AspCoreFirstApp/bin/Debug/net8.0/SharpCompress.dll
 /home/amin/net/AspCoreFirstApp/bin/Debug/net8.0/Snappier.dll
 /home/amin/net/AspCoreFirstApp/bin/Debug/net8.0/ZstdSharp.dll
+/home/amin/net/AspCoreFirstApp/bin/Debug/net8.0/Data/Seed/genres.json

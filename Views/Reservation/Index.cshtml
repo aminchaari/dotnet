@@ -1,12 +1,31 @@
-@model AspCoreFirstApp.ViewModels.MovieCustomerViewModel
+@model IEnumerable<AspCoreFirstApp.ViewModels.MovieCustomerViewModel>
 
-<h2>@Model.Movie.Name</h2>
+@{
+    ViewData["Title"] = "Customers List";
+}
 
-<h3>Customers</h3>
+<h2>Customers</h2>
 
-<ul>
-    @foreach (var customer in Model.Customers)
-    {
-        <li>@customer.Name</li>
-    }
-</ul>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Membership Type</th>
+            <th>Discount (%)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td>@item.MembershipType</td>
+                <td>@item.DiscountPercent%</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,10 @@
+@model IEnumerable<AspCoreFirstApp.Models.Customer>
+
+@{
+    ViewData["Title"] = "Customers List";
+}
+
+@foreach (var item in Model)
+    {
+        <h3>@item.Name @item.Email @item.MembershipType?.Name  @item.MembershipType?.DiscountPercent</h3>
+    }

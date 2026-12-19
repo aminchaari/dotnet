@@ -46,12 +46,12 @@ namespace AspCoreFirstApp.Migrations
                         new
                         {
                             Id = 2,
-                            Name = "Drama"
+                            Name = "Drame"
                         },
                         new
                         {
                             Id = 3,
-                            Name = "Comedia"
+                            Name = "Science-fiction"
                         });
                 });
 
@@ -71,7 +71,8 @@ namespace AspCoreFirstApp.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
@@ -83,23 +84,23 @@ namespace AspCoreFirstApp.Migrations
                         new
                         {
                             Id = 1,
-                            GenreId = 1,
+                            GenreId = 3,
                             IsAvailable = true,
-                            Name = "Fast & Furious"
+                            Name = "Inception"
                         },
                         new
                         {
                             Id = 2,
-                            GenreId = 2,
+                            GenreId = 1,
                             IsAvailable = true,
-                            Name = "Queen"
+                            Name = "Gladiator"
                         },
                         new
                         {
                             Id = 3,
                             GenreId = 3,
                             IsAvailable = true,
-                            Name = "Mr Bean"
+                            Name = "Interstellar"
                         });
                 });
 

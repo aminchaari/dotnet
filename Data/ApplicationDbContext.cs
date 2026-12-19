@@ -1,3 +1,4 @@
+using System.Text.Json;
 using AspCoreFirstApp.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,15 +10,18 @@ namespace AspCoreFirstApp.Data{
         public DbSet<Genre> Genres => Set<Genre>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder){
-            modelBuilder.Entity<Genre>().HasData(
-                new Genre { Id = 1 , Name = "Action"} ,
-                new Genre { Id = 2 , Name = "Drama"} ,
-                new Genre { Id = 3 , Name = "Comedia"}
-            );
+            var path = Path.Combine(AppContext.BaseDirectory, "Data", "Seed", "genres.json");
+            var genres = JsonSerializer.Deserialize<List<Genre>>(
+                    File.ReadAllText(path),
+                    new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+                ?? new List<Genre>();
+
+            modelBuilder.Entity<Genre>().HasData(genres);
+
             modelBuilder.Entity<Movie>().HasData(
-                new Movie { Id = 1 , Name = "Fast & Furious" , GenreId = 1} ,
-                new Movie { Id = 2 , Name = "Queen" , GenreId = 2} ,
-                new Movie { Id = 3 , Name = "Mr Bean" , GenreId = 3}
+                new Movie { Id = 1, Name = "Inception",    GenreId = 3, IsAvailable = true },
+                new Movie { Id = 2, Name = "Gladiator",    GenreId = 1, IsAvailable = true },
+                new Movie { Id = 3, Name = "Interstellar", GenreId = 3, IsAvailable = true }
             );
         }
     }

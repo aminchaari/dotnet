@@ -4,7 +4,10 @@ namespace AspCoreFirstApp.ViewModels
 {
     public class MovieCustomerViewModel
     {
-        public Movie Movie{ get; set;} = new();
-        public List<Customer> Customers { get;set;} = new();
+        public int Id { get; set; }
+        public string Name { get; set;} = "";
+        public string? Email { get; set;}
+        public string MembershipType { get; set;} = "";
+        public int DiscountPercent { get; set;}
     }
 }

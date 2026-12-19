@@ -1,27 +1,42 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using AspCoreFirstApp.Data;
 using AspCoreFirstApp.ViewModels;
-using AspCoreFirstApp.Models;
 
 namespace AspCoreFirstApp.Controllers
 {
     [Route("Reservation")]
     public class ReservationController : Controller
     {
+        private readonly RentalDbContext _db;
+
+        public ReservationController(RentalDbContext db) => _db = db;
+
         [HttpGet("")]
         [HttpGet("Index")]
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            var viewModel = new MovieCustomerViewModel
-            {
-                Movie = new Movie { Id = 1, Name = "Movie 1" },
-                Customers = new List<Customer>
+            var customers = await _db.Customers
+                .AsNoTracking()
+                .OrderBy(c => c.Name)
+                .Select(c => new MovieCustomerViewModel
                 {
-                    new Customer { Id = 1, Name = "Amin" },
-                    new Customer { Id = 2, Name = "Sara" }
-                }
-            };
+                    Id = c.Id,
+                    Name = c.Name,
+                    Email = c.Email,
+                    MembershipType = c.MembershipType!.Name,
+                    DiscountPercent = c.MembershipType.DiscountPercent
+                })
+                .ToListAsync();
 
-            return View(viewModel);
+            return View(customers);
         }
     }
 }
+
+/* SQL output 
+    SELECT [c].[Id], [c].[Name], [c].[Email], [m].[Name] AS [MembershipType], [m].[DiscountPercent]
+    FROM [rental].[Customers] AS [c]
+    INNER JOIN [rental].[MembershipTypes] AS [m] ON [c].[MembershipTypeId] = [m].[Id]
+    ORDER BY [c].[Name]
+*/

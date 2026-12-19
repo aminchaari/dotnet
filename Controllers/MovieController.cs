@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using AspCoreFirstApp.Data;
 using AspCoreFirstApp.Models;
+using AspCoreFirstApp.Services;
+using AspCoreFirstApp.ViewModels;
 
 namespace AspCoreFirstApp.Controllers
 {
@@ -10,8 +12,14 @@ namespace AspCoreFirstApp.Controllers
     public class MovieController : Controller
     {
         private readonly ApplicationDbContext _db;
+        private readonly RentalService _rentalservice;
+        private readonly ReviewService _reviewservice;
 
-        public MovieController(ApplicationDbContext db) => _db = db;
+        public MovieController(ApplicationDbContext db, RentalService rentalservice , ReviewService reviewservice){
+            _db = db;
+            _rentalservice = rentalservice;
+            _reviewservice = reviewservice;
+        }
 
         private async Task PopulateGenresAsync(int? selectedGenreId = null)
         {
@@ -69,7 +77,33 @@ namespace AspCoreFirstApp.Controllers
                 .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (movie == null) return NotFound("Film introuvable");
-            return View(movie);
+
+            var vm = new MovieDetailsViewModel
+            {
+                Movie = movie,
+                Reviews = await _reviewservice.GetByMovieIdAsync(id),
+                AverageRating = await _reviewservice.GetAverageRatingAsync(id)
+            };
+
+            return View(vm);
+        }
+
+        [HttpPost("AddReview/{movieId:int}")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AddReview(int movieId, int rating, string? comment, string? tags)
+        {
+            var review = new Review
+            {
+                MovieId = movieId,
+                Rating = rating,
+                Comment = comment,
+                Tags = string.IsNullOrWhiteSpace(tags)
+                    ? new List<string>()
+                    : tags.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList()
+            };
+
+            await _reviewservice.AddAsync(review);
+            return RedirectToAction(nameof(Details), new { id = movieId });
         }
 
         [HttpGet("Create")]
@@ -141,6 +175,19 @@ namespace AspCoreFirstApp.Controllers
 
             _db.Movies.Remove(movie);
             await _db.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost("Rent/{MovId:int}/{CustId:int}"), ActionName("Rent")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Rent(int MovId, int CustId)
+        {
+            var (success, error) = await _rentalservice.RentMovieAsync(MovId, CustId);
+            if (!success)
+            {
+                TempData["Error"] = error;
+                return RedirectToAction(nameof(Details), new { id = MovId });
+            }
             return RedirectToAction(nameof(Index));
         }
     }

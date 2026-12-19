@@ -14,6 +14,9 @@ builder.Services.AddDbContext<RentalDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection2")));
 
+builder.Services.AddScoped<AspCoreFirstApp.Services.RentalService>();
+builder.Services.AddSingleton<AspCoreFirstApp.Services.ReviewService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
