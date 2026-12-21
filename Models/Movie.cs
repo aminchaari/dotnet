@@ -11,5 +11,8 @@ namespace AspCoreFirstApp.Models
         public bool IsAvailable { get; set; } = true;
         public int GenreId { get; set;}
         public Genre? genre { get; set; }
+
+        [Timestamp]
+        public byte[] RowVersion { get; set; } = Array.Empty<byte>();
     }
 }

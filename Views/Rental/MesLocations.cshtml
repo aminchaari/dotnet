@@ -1,0 +1,35 @@
+@model IEnumerable<AspCoreFirstApp.ViewModels.RentalDetailsViewModel>
+@{
+    ViewData["Title"] = "Mes locations";
+}
+
+<h2>Mes locations</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No rentals found.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>MovieName</th>
+                <th>RentedAt</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.MovieName</td>
+                    <td>@item.RentedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td><a asp-controller="Rental" asp-action="Details" asp-route-id="@item.Id">Details</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

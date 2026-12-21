@@ -1,0 +1,24 @@
+@model IEnumerable<AspCoreFirstApp.Models.ApplicationUser>
+@{
+    ViewData["Title"] = "Users";
+}
+
+<h2>Users</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>City</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Email</td>
+                <td>@(u.City ?? "-")</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,15 @@
+@model AspCoreFirstApp.ViewModels.RentalDetailsViewModel
+@{
+    ViewData["Title"] = "Rental details";
+}
+
+<h2>Rental details</h2>
+
+<table class="table table-striped">
+    <tbody>
+        <tr><th>Id</th><td>@Model.Id</td></tr>
+        <tr><th>CustomerId</th><td>@Model.CustomerId</td></tr>
+        <tr><th>MovieName</th><td>@Model.MovieName</td></tr>
+        <tr><th>RentedAt</th><td>@Model.RentedAt.ToString("yyyy-MM-dd HH:mm")</td></tr>
+    </tbody>
+</table>
