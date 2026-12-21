@@ -1,0 +1,35 @@
+@model IEnumerable<AspCoreFirstApp.Models.Rental>
+@{
+    ViewData["Title"] = "Rentals";
+}
+
+<h2>Rentals</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No rentals found.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>MovieId</th>
+                <th>CustomerId</th>
+                <th>RentedAt</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var rental in Model)
+            {
+                <tr>
+                    <td>@rental.Id</td>
+                    <td>@rental.MovieId</td>
+                    <td>@rental.CustomerId</td>
+                    <td>@rental.RentedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

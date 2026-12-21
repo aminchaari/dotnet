@@ -1,0 +1,31 @@
+@model IEnumerable<AspCoreFirstApp.ViewModels.RentalHistoryItemViewModel>
+@{
+    ViewData["Title"] = "Rental History";
+}
+
+<h2>Rental History</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No rentals found.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>MovieName</th>
+                <th>RentedAt</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.MovieName</td>
+                    <td>@item.RentedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

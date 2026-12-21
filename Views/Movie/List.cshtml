@@ -1,68 +1,27 @@
 @model IEnumerable<AspCoreFirstApp.Models.Movie>
-
 @{
-    ViewData["Title"] = "Liste des Films";
+    ViewData["Title"] = "Movies";
 }
 
-<style>
-    .movies-container {
-        max-width: 720px;
-        margin: 40px auto;
-    }
+<h2>Movies</h2>
 
-    .movies-container h2 {
-        margin-bottom: 20px;
-        font-weight: 600;
-    }
-
-    .movies-table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-
-    .movies-table th,
-    .movies-table td {
-        padding: 14px 16px;
-        text-align: left;
-        border-bottom: 1px solid #e5e7eb;
-        vertical-align: middle;
-    }
-
-    .movies-table thead th {
-        font-weight: 600;
-        border-bottom: 2px solid #d1d5db;
-    }
-
-    .movies-table tbody tr:nth-child(odd) {
-        background-color: #f3f4f6;
-    }
-
-    .movies-table a {
-        color: #2563eb;
-        text-decoration: none;
-    }
-
-    .movies-table a:hover {
-        text-decoration: underline;
-    }
-
-    .movie-thumb-placeholder {
-        width: 56px;
-        height: 56px;
-        border: 1px solid #e5e7eb;
-        background-color: #ffffff;
-    }
-</style>
-
-<div class="movies-container">
-    <h2>Liste des Films</h2>
-
-    <table class="movies-table">
+@if (!Model.Any())
+{
+    <p class="text-muted">No movies found.</p>
+}
+else
+{
+    <table class="table table-striped">
         <thead>
             <tr>
-                <th>ID</th>
-                <th>Nom</th>
-                <th>Image</th>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Genre</th>
+                <th>Available</th>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <th></th>
+                }
             </tr>
         </thead>
         <tbody>
@@ -70,17 +29,19 @@
             {
                 <tr>
                     <td>@movie.Id</td>
-                    <td>
-                        <a href="/Movie/liste/details/@movie.Id"> 
-                            @movie.Name
-                        </a>
-                    </td>
-                    <td>
-                        <div class="movie-thumb-placeholder"></div>
-                    </td>
+                    <td>@movie.Name</td>
+                    <td>@(movie.genre?.Name ?? "-")</td>
+                    <td>@(movie.IsAvailable ? "Yes" : "No")</td>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <td>
+                            <form asp-controller="Rental" asp-action="Louer" asp-route-movieId="@movie.Id" method="post">
+                                <button type="submit" class="btn btn-sm btn-primary">Louer</button>
+                            </form>
+                        </td>
+                    }
                 </tr>
             }
         </tbody>
     </table>
-</div>
-
+}

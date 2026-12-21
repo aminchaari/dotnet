@@ -1,0 +1,31 @@
+@model IEnumerable<AspCoreFirstApp.ViewModels.GenreMovieCountViewModel>
+@{
+    ViewData["Title"] = "Movies";
+}
+
+<h2>Movies</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No movies found.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>GenreName</th>
+                <th>MovieCount</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var movie in Model)
+            {
+                <tr>
+                    <td>@movie.GenreName</td>
+                    <td>@movie.MovieCount</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

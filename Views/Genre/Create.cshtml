@@ -1,28 +1,21 @@
 @model AspCoreFirstApp.Models.Genre
-
 @{
-    ViewData["Title"] = "Créer un Genre";
+    ViewData["Title"] = "Create Genre";
 }
 
-<div class="container mt-4" style="max-width: 500px;">
-    <h2 class="mb-4">Créer un Genre</h2>
+<h2>Create Genre</h2>
 
-    <form asp-controller="Genre" asp-action="Create" method="post">
-        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-
-        <div class="mb-3">
-            <label asp-for="Name" class="form-label">Nom du genre</label>
-            <input asp-for="Name" class="form-control" placeholder="Ex: Science-Fiction" />
-            <span asp-validation-for="Name" class="text-danger"></span>
-        </div>
-
-        <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary">Créer</button>
-            <a asp-controller="Genre" asp-action="Index" class="btn btn-outline-secondary">Retour</a>
-        </div>
-    </form>
-</div>
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a href="/Genre/MovieCount" class="btn btn-secondary">Back</a>
+</form>
 
 @section Scripts {
-    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <partial name="_ValidationScriptsPartial" />
 }

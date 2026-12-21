@@ -1,34 +1,57 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using AspCoreFirstApp.Models;
-using AspCoreFirstApp.Data;
-using Microsoft.EntityFrameworkCore;
+using AspCoreFirstApp.Services;
 
 namespace AspCoreFirstApp.Controllers
 {
     [Route("Genre")]
     public class GenreController : Controller
     {
-        private readonly ApplicationDbContext _db;
-        public GenreController(ApplicationDbContext db) => _db = db;
+
+        public readonly IGenreService _genreService;
+
+        public GenreController(IGenreService genreService) {
+            _genreService = genreService;
+        }
 
         [HttpGet("")]
         [HttpGet("Index")]
-        public async Task<IActionResult> Index() {
-            return View(await _db.Genres.AsNoTracking().ToListAsync());
+        public async Task<IActionResult> Index()
+        {
+            return View(await _genreService.GetAllGenresAsync());
         }
 
-        [HttpGet("Create")]
-        public IActionResult Create() => View();
+        [HttpGet("MovieCount")]
+        public async Task<IActionResult> GetMovieCountByGenreAsync()
+        {
+            return View ("List" , await _genreService.GetMovieCountByGenreAsync());
+        }
 
+        [Authorize(Roles = "Admin")]
+        [HttpGet("Deletable/{genreid:int}")]
+        public async Task<IActionResult> CanDeleteGenre(int genreid)
+        {
+            return Content((await _genreService.CanDeleteGenreAsync(genreid)).ToString());
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet("Create")]
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [Authorize(Roles = "Admin")]
         [HttpPost("Create")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Name")] Genre genre)
         {
-            if (!ModelState.IsValid) return View(genre);
+            if (!ModelState.IsValid)
+                return View(genre);
 
-            _db.Genres.Add(genre);
-            await _db.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            await _genreService.CreateGenreAsync(genre);
+            return Redirect("/Genre/MovieCount");
         }
     }
 }
